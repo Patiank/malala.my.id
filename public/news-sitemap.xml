@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/desa-sejahtera-astra-bugisan-raih-penghargaan-di-wonderful-indonesia-awards-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T01:14:00Z</news:publication_date>
+      <news:title>Desa Sejahtera Astra Bugisan Raih Penghargaan di Wonderful Indonesia Awards 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/apa-kabar-penataan-kawasan-pantai-padang</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T01:00:00Z</news:publication_date>
+      <news:title>Apa Kabar Penataan Kawasan Pantai Padang?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/pengamanan-jelang-nataru-kemenpar-hadirkan-purple-jakarta-sambut-kedatangan-bts-ruang-kabinet</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T00:00:00Z</news:publication_date>
+      <news:title>Pengamanan Jelang Nataru, Kemenpar Hadirkan Purple Jakarta Sambut Kedatangan BTS | Ruang Kabinet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/panji-di-buleleng-raih-juara-iii-nasional-desa-wisata-berbasis-budaya</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T23:48:54Z</news:publication_date>
+      <news:title>Panji di Buleleng raih juara III nasional desa wisata berbasis budaya</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/wabup-ahmad-fadly-mengajak-seluruh-pihak-perkuat-nilai-tambah-ekonomi-lokal</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T23:30:00Z</news:publication_date>
+      <news:title>Wabup Ahmad Fadly Mengajak Seluruh Pihak Perkuat Nilai Tambah Ekonomi Lokal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/daihatsu-terios-masih-jadi-primadona-suv-keluarga-di-indonesia-ternyata-ini-alasannya-httpsjambiekspresdiswayid</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T22:13:00Z</news:publication_date>
+      <news:title>Daihatsu Terios Masih Jadi Primadona SUV Keluarga di Indonesia, Ternyata Ini Alasannya - https://jambiekspres.disway.id/</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/desa-wisata-panji-meraih-juara-iii-kategori-wisata-budaya-nasional</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T21:23:50Z</news:publication_date>
+      <news:title>Desa Wisata Panji meraih juara III kategori wisata budaya nasional</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/desa-panji-dan-koster-raih-penghargaan-pariwisata-nasional</loc>
     <news:news>
       <news:publication>
@@ -76,83 +153,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T16:21:11Z</news:publication_date>
       <news:title>Desa Wisata Panji Raih Juara III Kategori Desa Wisata Berbasis Budaya pada Wonderful Indonesia Awards 2026 - Aktual - Cerdas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/menpar-kolaborasi-pelaku-industri-kunci-pertumbuhan-kuat-pariwisata-nasional</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:16:26Z</news:publication_date>
-      <news:title>Menpar: Kolaborasi Pelaku Industri Kunci Pertumbuhan Kuat Pariwisata Nasional</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/menpar-pariwisata-kuat-karena-kolaborasi-dengan-pelaku-industri</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:10:07Z</news:publication_date>
-      <news:title>Menpar: Pariwisata kuat karena kolaborasi dengan pelaku industri</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/kemenpar-umumkan-pemenang-wonderful-indonesia-awards-2026</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:04:00Z</news:publication_date>
-      <news:title>Kemenpar Umumkan Pemenang Wonderful Indonesia Awards 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/ibu-dan-bayi-6-bulan-jadi-korban-kekerasan-di-wamena-pemprov-sumbar-minta-pelaku-diusut-tuntas-harian-haluan</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T15:04:11Z</news:publication_date>
-      <news:title>Ibu dan Bayi 6 Bulan Jadi Korban Kekerasan di Wamena, Pemprov Sumbar Minta Pelaku Diusut Tuntas - Harian Haluan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/bantaragung-sabet-juara-umum-wonderful-indonesia-awards-2026-ini-daftar-lengkap-pemenangnya</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T14:55:00Z</news:publication_date>
-      <news:title>Bantaragung Sabet Juara Umum Wonderful Indonesia Awards 2026, Ini Daftar Lengkap Pemenangnya</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/um-sumbar-dan-aston-batam-hotel-jalin-kerja-sama-pendidikan-perhotelan</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T12:49:00Z</news:publication_date>
-      <news:title>UM Sumbar dan Aston Batam Hotel Jalin Kerja Sama Pendidikan Perhotelan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/revitalisasi-trotoar-rampung-akhir-tahun-pemko-padang-tata-ulang-pkl-dan-zona-parkir-pantai-padang</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T12:43:17Z</news:publication_date>
-      <news:title>Revitalisasi Trotoar Rampung Akhir Tahun, Pemko Padang Tata Ulang PKL dan Zona Parkir Pantai Padang</news:title>
     </news:news>
   </url>
 </urlset>
