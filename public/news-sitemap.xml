@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/bukan-modal-beton-desa-di-yogya-ini-juara-nasional</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T06:24:00Z</news:publication_date>
+      <news:title>Bukan Modal Beton, Desa di Yogya Ini Juara Nasional!</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/asita-wisata-kapal-pesiar-berpeluang-dongkrak-kunjungan-turis-kelas-atas</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T06:04:36Z</news:publication_date>
+      <news:title>ASITA: Wisata Kapal Pesiar Berpeluang Dongkrak Kunjungan Turis Kelas Atas</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/ribuan-pesepeda-ramaikan-payakumbuh-batapa-4-dorong-wisata-dan-umkm</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T05:32:56Z</news:publication_date>
+      <news:title>Ribuan Pesepeda Ramaikan Payakumbuh, Batapa 4 Dorong Wisata dan UMKM</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/tiga-desa-wisata-diy-ukir-prestasi-nasional-di-wonderful-indonesia-awards-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T05:32:00Z</news:publication_date>
+      <news:title>Tiga Desa Wisata DIY Ukir Prestasi Nasional di Wonderful Indonesia Awards 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kai-divre-ii-sumbar-raih-predikat-gold-dalam-penerapan-sistem-manajemen-pengamanan-stasiun-padang</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T05:01:00Z</news:publication_date>
+      <news:title>KAI Divre II Sumbar Raih Predikat Gold dalam Penerapan Sistem Manajemen Pengamanan Stasiun Padang</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/murid-sma-taruna-sumatera-barat-pukau-pengunjung-wisata-alam-alahan-panjang-dengan-menampilkan-seni-tari-nusantara</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T04:56:00Z</news:publication_date>
+      <news:title>Murid SMA Taruna Sumatera Barat Pukau Pengunjung Wisata Alam Alahan Panjang Dengan Menampilkan Seni Tari Nusantara</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/sukses-gerakan-pemulihan-ekonomi-dan-pariwisata-kapolda-sumbar-raih-rekor-pemrakarsa-leprid-2022</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T04:41:38Z</news:publication_date>
+      <news:title>Sukses Gerakan Pemulihan Ekonomi dan Pariwisata, Kapolda Sumbar Raih Rekor Pemrakarsa LEPRID 2022</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/prabowo-siapkan-bali-jadi-pusat-wisata-kapal-pesiar-mewah-dunia</loc>
     <news:news>
       <news:publication>
@@ -76,83 +153,6 @@
       </news:publication>
       <news:publication_date>2026-12-06T17:13:12Z</news:publication_date>
       <news:title>Tak Kenal Lelah, Pasukan Kuning Jam Gadang Terus Berjibaku Bersihkan Pelataran Ikon Wisata Kota Bukittinggi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/desa-sejahtera-astra-bugisan-raih-penghargaan-di-wonderful-indonesia-awards-2026</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T01:14:00Z</news:publication_date>
-      <news:title>Desa Sejahtera Astra Bugisan Raih Penghargaan di Wonderful Indonesia Awards 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/apa-kabar-penataan-kawasan-pantai-padang</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T01:00:00Z</news:publication_date>
-      <news:title>Apa Kabar Penataan Kawasan Pantai Padang?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/pengamanan-jelang-nataru-kemenpar-hadirkan-purple-jakarta-sambut-kedatangan-bts-ruang-kabinet</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T00:00:00Z</news:publication_date>
-      <news:title>Pengamanan Jelang Nataru, Kemenpar Hadirkan Purple Jakarta Sambut Kedatangan BTS | Ruang Kabinet</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/panji-di-buleleng-raih-juara-iii-nasional-desa-wisata-berbasis-budaya</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T23:48:54Z</news:publication_date>
-      <news:title>Panji di Buleleng raih juara III nasional desa wisata berbasis budaya</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/wabup-ahmad-fadly-mengajak-seluruh-pihak-perkuat-nilai-tambah-ekonomi-lokal</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T23:30:00Z</news:publication_date>
-      <news:title>Wabup Ahmad Fadly Mengajak Seluruh Pihak Perkuat Nilai Tambah Ekonomi Lokal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/daihatsu-terios-masih-jadi-primadona-suv-keluarga-di-indonesia-ternyata-ini-alasannya-httpsjambiekspresdiswayid</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T22:13:00Z</news:publication_date>
-      <news:title>Daihatsu Terios Masih Jadi Primadona SUV Keluarga di Indonesia, Ternyata Ini Alasannya - https://jambiekspres.disway.id/</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/desa-wisata-panji-meraih-juara-iii-kategori-wisata-budaya-nasional</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T21:23:50Z</news:publication_date>
-      <news:title>Desa Wisata Panji meraih juara III kategori wisata budaya nasional</news:title>
     </news:news>
   </url>
 </urlset>
