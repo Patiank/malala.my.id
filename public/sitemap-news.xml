@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/india-bebaskan-biaya-visa-untuk-11-negara-asean-ada-indonesia</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T04:09:07Z</news:publication_date>
+      <news:title>India Bebaskan Biaya Visa untuk 11 Negara ASEAN, Ada Indonesia</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/ketika-wisata-tumbuh-lebih-cepat-daripada-tata-kelola-nagari</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:30:00Z</news:publication_date>
+      <news:title>Ketika Wisata Tumbuh Lebih Cepat daripada Tata Kelola Nagari</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/api-awards-2026-digelar-di-klaten-pariwisata-daerah-mendapat-apresiasi</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T03:03:18Z</news:publication_date>
+      <news:title>API Awards 2026 Digelar di Klaten, Pariwisata Daerah Mendapat Apresiasi</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/perluas-jaringan-internasional-um-sumatera-barat-jalin-kerja-sama-dengan-perusahaan-hospitality-malaysia</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T02:56:00Z</news:publication_date>
+      <news:title>Perluas Jaringan Internasional, UM Sumatera Barat Jalin Kerja Sama dengan Perusahaan Hospitality Malaysia</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/panorama-singgah-mata-nagan-raya-raih-juara-1-api-award-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T02:13:01Z</news:publication_date>
+      <news:title>Panorama Singgah Mata Nagan Raya Raih Juara 1 API Award 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/sinergi-lintas-sektor-jadi-kunci-perkuat-pertumbuhan-ekonomi-sumbar-cakrawala</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T01:59:16Z</news:publication_date>
+      <news:title>Sinergi Lintas Sektor Jadi Kunci Perkuat Pertumbuhan Ekonomi Sumbar - Cakrawala</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/maigus-bukan-sekadar-materi-anak-butuh-kasih-sayang-agar-terhindar-dari-perilaku-negatif</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T01:40:15Z</news:publication_date>
+      <news:title>Maigus: Bukan Sekadar Materi, Anak Butuh Kasih Sayang agar Terhindar dari Perilaku Negatif</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/bukan-modal-beton-desa-di-yogya-ini-juara-nasional</loc>
     <news:news>
       <news:publication>
@@ -76,83 +153,6 @@
       </news:publication>
       <news:publication_date>2026-12-08T04:41:38Z</news:publication_date>
       <news:title>Sukses Gerakan Pemulihan Ekonomi dan Pariwisata, Kapolda Sumbar Raih Rekor Pemrakarsa LEPRID 2022</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/prabowo-siapkan-bali-jadi-pusat-wisata-kapal-pesiar-mewah-dunia</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T01:41:12Z</news:publication_date>
-      <news:title>Prabowo Siapkan Bali Jadi Pusat Wisata Kapal Pesiar Mewah Dunia</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/funbike-batapa-4-padati-payakumbuh-wisata-dan-umkm-ikut-terdongkrak</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T01:37:00Z</news:publication_date>
-      <news:title>Funbike Batapa 4 Padati Payakumbuh, Wisata dan UMKM Ikut Terdongkrak</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/kebayoran-park-hotel-by-alltrue-disorot-usai-pembatalan-210-kamar-jelang-konser-bts-kemenpar-turun-tangan</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T01:20:45Z</news:publication_date>
-      <news:title>Kebayoran Park Hotel by Alltrue Disorot Usai Pembatalan 210 Kamar Jelang Konser BTS, Kemenpar Turun Tangan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/prabowo-bidik-pulau-tak-berpenghuni-jadi-destinasi-kapal-pesiar-dunia-bali-jadi-pintu-masuk</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T01:15:11Z</news:publication_date>
-      <news:title>Prabowo Bidik Pulau Tak Berpenghuni Jadi Destinasi Kapal Pesiar Dunia, Bali Jadi Pintu Masuk</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/angkat-potensi-wisata-dan-umkm-lokalribuan-pesepeda-meriahkan-funbike-batapa-4</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T23:21:00Z</news:publication_date>
-      <news:title>Angkat Potensi Wisata dan UMKM Lokal,Ribuan Pesepeda Meriahkan Funbike Batapa 4</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/pariaman-bidik-jadi-kota-pickleball-sport-tourism-didorong-lewat-piala-wali-kota-2026</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T18:56:00Z</news:publication_date>
-      <news:title>Pariaman Bidik Jadi Kota Pickleball, Sport Tourism Didorong Lewat Piala Wali Kota 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/tak-kenal-lelah-pasukan-kuning-jam-gadang-terus-berjibaku-bersihkan-pelataran-ikon-wisata-kota-bukittinggi</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T17:13:12Z</news:publication_date>
-      <news:title>Tak Kenal Lelah, Pasukan Kuning Jam Gadang Terus Berjibaku Bersihkan Pelataran Ikon Wisata Kota Bukittinggi</news:title>
     </news:news>
   </url>
 </urlset>
