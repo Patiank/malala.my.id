@@ -5,7 +5,6 @@ import ArrowFillButton from '@/components/ui/arrow-fill-button';
 
 import { DrawerType, AppSettings, EventItem, Destination, CultureItem, CulinaryItem, SouvenirItem, HotInfoItem } from '../types';
 import { Language, translations } from '../lib/translations';
-import { HOT_INFO_ITEMS } from '../data/staticConfig';
 import { optimizeImageUrl } from '../utils/imageOptimizer';
 import { parseNewsTimestamp } from '../utils/newsUtils';
 import { getEventYoutubeUrl, getEventGoogleMapsUrl } from '../utils/youtube';
@@ -624,7 +623,7 @@ export const Hero: React.FC<HeroProps> = ({
       });
     });
 
-    const newsList = (hotInfoItems && hotInfoItems.length > 0) ? hotInfoItems : HOT_INFO_ITEMS;
+    const newsList = hotInfoItems || [];
     [...newsList]
       .sort((a, b) => parseNewsTimestamp(b.date, b.createdAt) - parseNewsTimestamp(a.date, a.createdAt))
       .forEach(h => {

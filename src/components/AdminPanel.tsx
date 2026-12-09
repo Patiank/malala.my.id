@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Destination, CultureItem, CulinaryItem, EventItem, PendingEventItem } from '../types';
 import { Trash2, Plus, Edit3, Check, X, RefreshCw, Database, Search, Calendar, ChevronLeft, ChevronRight, Sparkles, GitBranch, Download, UploadCloud, Wand2, ExternalLink, Bot, CheckCircle2, AlertTriangle, ArrowRight, Share2, Copy, Send, MessageCircle, Instagram, Image as ImageIcon, ImagePlus, Loader2, BookOpen, FileCheck, ShieldCheck } from 'lucide-react';
-import { signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '../lib/firebase';
 import { generateCatalogItemWithAi, generateCatalogItemFallback, scanAutonomousEventsWithAI, AutonomousScanResult, generateSocialMediaDigest, SocialMediaDigest } from '../utils/ai';
 import { pingSearchEngineIndexNow } from '../utils/seo';
 import { EVENTS_SCHEDULE } from '../data/content';
@@ -877,19 +875,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ dataStore }) => {
   const activeData = getActiveData();
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        if (checkIsEmailAllowed(user.email)) {
-          setIsAuthenticated(true);
-          setLoginError(null);
-        } else {
-          await signOut(auth);
-          setIsAuthenticated(false);
-          setLoginError(`Akses Ditolak: Email '${user.email}' tidak terdaftar sebagai Admin MALALA.`);
-        }
-      }
-    });
-    return () => unsub();
+    let unsub: (() => void) | undefined;
+    let cancelled = false;
+    Promise.all([import('firebase/auth'), import('../lib/firebase')])
+      .then(([{ onAuthStateChanged, signOut }, { auth }]) => {
+        if (cancelled) return;
+        unsub = onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            if (checkIsEmailAllowed(user.email)) {
+              setIsAuthenticated(true);
+              setLoginError(null);
+            } else {
+              await signOut(auth);
+              setIsAuthenticated(false);
+              setLoginError(`Akses Ditolak: Email '${user.email}' tidak terdaftar sebagai Admin MALALA.`);
+            }
+          }
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (unsub) unsub();
+    };
   }, [allowedAdminEmails]);
 
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
@@ -898,6 +906,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ dataStore }) => {
     try {
       setIsLoggingIn(true);
       setLoginError(null);
+      const [{ GoogleAuthProvider, signInWithPopup, signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       const result = await signInWithPopup(auth, provider);
@@ -932,6 +944,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ dataStore }) => {
 
   const handleLogout = async () => {
     try {
+      const [{ signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
       await signOut(auth);
     } catch (error) {
       console.error(error);

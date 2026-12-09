@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { Destination, CultureItem, CulinaryItem, EventItem, FormAIResponse } from '../types';
 import { DESTINATIONS, CULTURE_ITEMS, CULINARY_ITEMS, EVENTS_SCHEDULE } from '../data/content';
-import { BG_IMAGE_1 } from '../data/staticConfig';
+import { BG_IMAGE_1 } from '../data/mediaConfig';
 
 interface BookletData {
   destinations?: Destination[];

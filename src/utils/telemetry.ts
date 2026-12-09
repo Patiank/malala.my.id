@@ -1,6 +1,3 @@
-import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../lib/firebase';
-
 const VISITOR_KEY = 'malala_visitor_id';
 const SESSION_KEY = 'malala_session_id';
 const CONSENT_KEY = 'malala_cookie_consent';
@@ -97,10 +94,17 @@ export async function logTourismSignal(
     // Increment session counter
     sessionStorage.setItem(SESSION_COUNTER_KEY, (currentCount + 1).toString());
 
-    // Save asynchronously without blocking UI
-    addDoc(collection(db, 'tourism_signals'), signalDoc).catch(() => {
-      // Silently catch network or permission errors
-    });
+    // Save asynchronously without blocking UI (lazy-load Firebase only when sending a signal)
+    Promise.all([
+      import('firebase/firestore'),
+      import('../lib/firebase'),
+    ])
+      .then(([{ collection, addDoc }, { db }]) => {
+        return addDoc(collection(db, 'tourism_signals'), signalDoc);
+      })
+      .catch(() => {
+        // Silently catch network or permission errors
+      });
   } catch {
     // Fail-safe
   }

@@ -1,6 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import { logTourismSignal } from '../utils/telemetry';
 import { generateTourismIntelligenceReportPDF } from '../utils/intelligencePdfGenerator';
 import { 
@@ -36,30 +34,38 @@ export const TourismIntelligenceTab: React.FC = () => {
   // Subscribe to real-time tourism_signals from Firestore
   useEffect(() => {
     setIsLoading(true);
-    try {
-      const q = query(
-        collection(db, 'tourism_signals'),
-        orderBy('timestamp', 'desc'),
-        limit(300)
-      );
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    Promise.all([import('firebase/firestore'), import('../lib/firebase')])
+      .then(([{ collection, onSnapshot, query, orderBy, limit }, { db }]) => {
+        if (cancelled) return;
+        const q = query(
+          collection(db, 'tourism_signals'),
+          orderBy('timestamp', 'desc'),
+          limit(300)
+        );
 
-      const unsubscribe = onSnapshot(q, (snapshot) => {
-        const items: TourismSignalItem[] = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data() as any
-        }));
-        setSignals(items);
-        setIsLoading(false);
-      }, (err) => {
-        console.warn('Firestore tourism_signals listener notice:', err);
+        unsubscribe = onSnapshot(q, (snapshot) => {
+          const items: TourismSignalItem[] = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data() as any
+          }));
+          setSignals(items);
+          setIsLoading(false);
+        }, (err) => {
+          console.warn('Firestore tourism_signals listener notice:', err);
+          setIsLoading(false);
+        });
+      })
+      .catch((e) => {
+        console.warn('Failed to init tourism_signals listener:', e);
         setIsLoading(false);
       });
 
-      return () => unsubscribe();
-    } catch (e) {
-      console.warn('Failed to init tourism_signals listener:', e);
-      setIsLoading(false);
-    }
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
   // Compute aggregated statistics

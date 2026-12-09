@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BG_IMAGE_1, BG_IMAGE_2 } from '../data/staticConfig';
+import { BG_IMAGE_1, BG_IMAGE_2 } from '../data/mediaConfig';
 import { optimizeImageUrl } from '../utils/imageOptimizer';
 
 interface ImageRevealBackgroundProps {
@@ -16,6 +16,8 @@ export const ImageRevealBackground: React.FC<ImageRevealBackgroundProps> = ({
   baseVideo = '',
 }) => {
   const isVideo = bgMediaType === 'video' && Boolean(baseVideo && baseVideo.trim());
+  const [videoReady, setVideoReady] = useState(false);
+  const [revealReady, setRevealReady] = useState(false);
   const revealRef = useRef<HTMLDivElement>(null);
   const patternRef = useRef<SVGPatternElement>(null);
 
@@ -46,6 +48,33 @@ export const ImageRevealBackground: React.FC<ImageRevealBackgroundProps> = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    // Defer secondary reveal layer & background video loading until after initial LCP paint
+    let cancelled = false;
+    const activateMedia = () => {
+      if (cancelled) return;
+      if (isVideo) {
+        setVideoReady(true);
+      } else {
+        setRevealReady(true);
+      }
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = (window as any).requestIdleCallback(activateMedia, { timeout: isVideo ? 1200 : 500 });
+      return () => {
+        cancelled = true;
+        (window as any).cancelIdleCallback(idleId);
+      };
+    } else {
+      const timer = setTimeout(activateMedia, isVideo ? 900 : 350);
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
+    }
+  }, [isVideo]);
 
   useEffect(() => {
     if (isVideo) return; // Skip spotlight reveal animation loop if media is video
@@ -135,18 +164,37 @@ export const ImageRevealBackground: React.FC<ImageRevealBackgroundProps> = ({
     };
   }, [isVideo]);
 
+  // Determine high-definition width for Retina mobile (~1440px) and 2K/Full-HD desktop (~2200px)
+  const screenWidth = typeof window !== 'undefined' ? (window.innerWidth < 768 ? 1440 : 2200) : 1920;
+  const optimizedBase = optimizeImageUrl(baseImage, screenWidth);
+  const optimizedReveal = optimizeImageUrl(revealImage, screenWidth);
+
   if (isVideo) {
     return (
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-black">
-        {/* Background Video MP4 (No Reveal Effect) */}
-        <video
-          src={baseVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-90"
+        {/* Lightweight WebP Poster for instant LCP paint before video streams */}
+        <img
+          src={optimizedBase}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover object-[center_10%] sm:object-center pointer-events-none"
         />
+
+        {/* Background Video MP4 (Deferred until after initial paint, preserves full sharpness) */}
+        {videoReady && (
+          <video
+            src={baseVideo}
+            poster={optimizedBase}
+            preload="none"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-700"
+          />
+        )}
 
         {/* Subtle Parallax SVG Grid Overlay */}
         <svg className="absolute inset-0 w-full h-full opacity-10 pointer-events-none">
@@ -173,11 +221,6 @@ export const ImageRevealBackground: React.FC<ImageRevealBackgroundProps> = ({
     );
   }
 
-  // Determine high-definition width for Retina mobile (~1440px) and 2K/Full-HD desktop (~2200px)
-  const screenWidth = typeof window !== 'undefined' ? (window.innerWidth < 768 ? 1440 : 2200) : 1920;
-  const optimizedBase = optimizeImageUrl(baseImage, screenWidth);
-  const optimizedReveal = optimizeImageUrl(revealImage, screenWidth);
-
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {/* 1. Base Layer (Optimized position on mobile to frame the Minang portrait naturally below the top action card) */}
@@ -186,12 +229,14 @@ export const ImageRevealBackground: React.FC<ImageRevealBackgroundProps> = ({
         style={{ backgroundImage: `url(${optimizedBase})` }}
       />
 
-      {/* 2. Reveal Layer clipped by canvas gradient spotlight */}
-      <div
-        ref={revealRef}
-        className="absolute inset-0 w-full h-full bg-cover bg-[center_top_10%] sm:bg-center bg-no-repeat pointer-events-none"
-        style={{ backgroundImage: `url(${optimizedReveal})` }}
-      />
+      {/* 2. Reveal Layer clipped by canvas gradient spotlight (deferred until after LCP paint) */}
+      {revealReady && (
+        <div
+          ref={revealRef}
+          className="absolute inset-0 w-full h-full bg-cover bg-[center_top_10%] sm:bg-center bg-no-repeat pointer-events-none"
+          style={{ backgroundImage: `url(${optimizedReveal})` }}
+        />
+      )}
 
       {/* 3. Subtle Parallax SVG Grid Overlay */}
       <svg className="absolute inset-0 w-full h-full opacity-10 pointer-events-none">

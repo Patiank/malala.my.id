@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, MapPin, Check, BookOpen, Download, Printer } from 'lucide-react';
 import { Destination, CultureItem, CulinaryItem, EventItem } from '../types';
 import { DESTINATIONS, CULTURE_ITEMS, CULINARY_ITEMS, EVENTS_SCHEDULE } from '../data/content';
-import { BG_IMAGE_2, getDirectDriveUrl, OFFICIAL_PDF_URLS } from '../data/staticConfig';
+import { BG_IMAGE_2, getDirectDriveUrl, OFFICIAL_PDF_URLS } from '../data/mediaConfig';
 
 interface EBookletModalProps {
   isOpen: boolean;

@@ -1,0 +1,41 @@
+{
+  "specVersion": "1.0",
+  "protocol": "ard",
+  "host": {
+    "displayName": "MALALA — Portal Pariwisata & Budaya Sumatera Barat",
+    "identifier": "https://malala.my.id",
+    "documentationUrl": "https://malala.my.id/llms.txt",
+    "logoUrl": "https://malala.my.id/favicon.png",
+    "catalogUrl": "https://malala.my.id/.well-known/ai-catalog.json"
+  },
+  "resources": [
+    {
+      "id": "urn:ard:malala.my.id:knowledge:summary",
+      "name": "West Sumatra Tourism & Minangkabau Culture Knowledge Base",
+      "mediaType": "text/markdown",
+      "url": "https://malala.my.id/llms.txt",
+      "description": "Structured guide covering 50 destinations, 30 cultural traditions, 36 culinary dishes, and 26 official KEN 2026 events in West Sumatra."
+    },
+    {
+      "id": "urn:ard:malala.my.id:knowledge:full",
+      "name": "West Sumatra Full Deep Knowledge Dataset",
+      "mediaType": "text/markdown",
+      "url": "https://malala.my.id/llms-full.txt",
+      "description": "In-depth dataset covering geography, matrilineal culture, culinary history, and complete event calendars for West Sumatra."
+    },
+    {
+      "id": "urn:ard:malala.my.id:catalog:ai",
+      "name": "MALALA AI Catalog Manifest",
+      "mediaType": "application/json",
+      "url": "https://malala.my.id/.well-known/ai-catalog.json",
+      "description": "Machine-readable AI catalog manifest for agentic discovery."
+    },
+    {
+      "id": "urn:ard:malala.my.id:sitemap:xml",
+      "name": "MALALA XML Sitemap Index",
+      "mediaType": "application/xml",
+      "url": "https://malala.my.id/sitemap.xml",
+      "description": "Index of all discoverable pages and permalinks on MALALA portal."
+    }
+  ]
+}

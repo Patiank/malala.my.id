@@ -23,6 +23,8 @@ export default defineConfig(() => {
         resolveDependencies(filename, deps, { hostId, hostType }) {
           return deps.filter(
             dep => !dep.includes('catalog-content') &&
+                   !dep.includes('hotinfo-data') &&
+                   !dep.includes('vendor-firebase') &&
                    !dep.includes('vendor-pdf') &&
                    !dep.includes('vendor-leaflet') &&
                    !dep.includes('vendor-ai') &&
@@ -40,8 +42,14 @@ export default defineConfig(() => {
             if (id.includes('src/data/content.ts') || id.includes('src\\data\\content.ts')) {
               return 'catalog-content';
             }
+            if (id.includes('src/data/staticConfig.ts') || id.includes('src\\data\\staticConfig.ts')) {
+              return 'hotinfo-data';
+            }
             if (id.includes('node_modules/firebase') || id.includes('node_modules\\firebase')) {
               return 'vendor-firebase';
+            }
+            if (id.includes('node_modules/react/') || id.includes('node_modules\\react\\') || id.includes('node_modules/react-dom/') || id.includes('node_modules\\react-dom\\')) {
+              return 'vendor-react';
             }
           },
         },

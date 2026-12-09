@@ -13,7 +13,6 @@ const Drawers = React.lazy(() => import('./components/Drawers').then(m => ({ def
 const NewsModal = React.lazy(() => import('./components/NewsModal').then(m => ({ default: m.NewsModal })));
 const LegalModal = React.lazy(() => import('./components/LegalModal').then(m => ({ default: m.LegalModal })));
 import { DrawerType, ToastNotice, HotInfoItem, EventItem } from './types';
-import { HOT_INFO_ITEMS } from './data/staticConfig';
 import { useData } from './data/useData';
 import { Language } from './lib/translations';
 import { logTourismSignal } from './utils/telemetry';
@@ -104,7 +103,6 @@ export default function App() {
     }
 
     return () => {
-      cancelAnimationFrame(rId);
       if (fadeTimer) clearTimeout(fadeTimer);
       if (cleanupTimer) clearTimeout(cleanupTimer);
     };
@@ -514,7 +512,7 @@ export default function App() {
         {/* Running News Ticker: Flex-1 and min-w-0 ensures proper width without squishing, clicking opens news modal */}
         <div className="flex-1 min-w-0 overflow-hidden whitespace-nowrap relative flex items-center h-6 md:h-7">
           {(() => {
-            const activeNewsFeed = getStandardizedNewsFeed(dataStore.hotInfoItems, HOT_INFO_ITEMS);
+            const activeNewsFeed = getStandardizedNewsFeed(dataStore.hotInfoItems, []);
             const recentFiltered = activeNewsFeed.filter((news: HotInfoItem) => isWithinLast30Days(news.date || news.createdAt));
             const displayItems: HotInfoItem[] = recentFiltered.length > 0 ? recentFiltered : activeNewsFeed;
             // Ticker: Kurasi 10 berita terhangat dengan tempo tenang & nyaman dibaca (~15 detik per berita)

@@ -1,8 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { collection, onSnapshot, doc, setDoc, deleteDoc, writeBatch, getDocs, getDoc, updateDoc } from 'firebase/firestore';
-import { onAuthStateChanged } from 'firebase/auth';
-import { db, auth } from '../lib/firebase';
-import { DOWNLOAD_ITEMS, HOT_INFO_ITEMS, BG_IMAGE_1, BG_IMAGE_2, getDirectDriveUrl } from './staticConfig';
+import { DOWNLOAD_ITEMS, BG_IMAGE_1, BG_IMAGE_2, getDirectDriveUrl } from './mediaConfig';
 import { Destination, CultureItem, CulinaryItem, SouvenirItem, EventItem, DownloadItem, HotInfoItem, AppSettings, PendingEventItem } from '../types';
 import { deduplicateNewsItems, parseNewsTimestamp } from '../utils/newsUtils';
 import { optimizeImageUrl } from '../utils/imageOptimizer';
@@ -15,6 +12,24 @@ const loadFallbackContent = () => {
   }
   return fallbackCatalogPromise;
 };
+
+let fallbackHotInfoPromise: Promise<typeof import('./staticConfig')> | null = null;
+const loadFallbackHotInfo = () => {
+  if (!fallbackHotInfoPromise) {
+    fallbackHotInfoPromise = import('./staticConfig');
+  }
+  return fallbackHotInfoPromise;
+};
+
+const loadFirestore = () => Promise.all([
+  import('firebase/firestore'),
+  import('../lib/firebase'),
+]);
+
+const loadFirebaseAuth = () => Promise.all([
+  import('firebase/auth'),
+  import('../lib/firebase'),
+]);
 
 const CATALOG_CACHE_KEY = 'malala_full_catalog_v3';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes TTL with smart version check
@@ -38,7 +53,7 @@ export function useData() {
   const [eventItems, setEventItems] = useState<EventItem[]>([]);
   const [pendingEvents, setPendingEvents] = useState<PendingEventItem[]>([]);
   const [downloadItems, setDownloadItems] = useState<DownloadItem[]>([]);
-  const [hotInfoItems, setHotInfoItems] = useState<HotInfoItem[]>(HOT_INFO_ITEMS);
+  const [hotInfoItems, setHotInfoItems] = useState<HotInfoItem[]>([]);
   const [appSettings, setAppSettings] = useState<AppSettings>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -99,11 +114,45 @@ export function useData() {
   }, []);
 
   // Monitor Firebase Authentication to separate Public visitors from Admin sessions
+  // Lazy-loaded after idle so vendor-firebase does not block initial LCP/FCP
   useEffect(() => {
-    const unsubAuth = onAuthStateChanged(auth, (user) => {
-      setIsAdminLoggedIn(!!user);
-    });
-    return () => unsubAuth();
+    let unsubAuth: (() => void) | undefined;
+    let isCancelled = false;
+
+    const initAuthCheck = () => {
+      loadFirebaseAuth()
+        .then(([{ onAuthStateChanged }, { auth }]) => {
+          if (isCancelled) return;
+          unsubAuth = onAuthStateChanged(auth, (user) => {
+            setIsAdminLoggedIn(!!user);
+          });
+        })
+        .catch(() => {});
+    };
+
+    const isAdminRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+    if (isAdminRoute) {
+      initAuthCheck();
+    } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = (window as any).requestIdleCallback(initAuthCheck, { timeout: 3000 });
+      return () => {
+        isCancelled = true;
+        (window as any).cancelIdleCallback(idleId);
+        if (unsubAuth) unsubAuth();
+      };
+    } else {
+      const timer = setTimeout(initAuthCheck, 1800);
+      return () => {
+        isCancelled = true;
+        clearTimeout(timer);
+        if (unsubAuth) unsubAuth();
+      };
+    }
+
+    return () => {
+      isCancelled = true;
+      if (unsubAuth) unsubAuth();
+    };
   }, []);
 
   // Transformation helper: map Firestore docs into clean objects with direct image URLs
@@ -190,21 +239,23 @@ export function useData() {
     return firestoreData.length > 0 ? firestoreData : DOWNLOAD_ITEMS;
   };
 
-  const processHotInfoDocs = (docs: any[]): HotInfoItem[] => {
+  const processHotInfoDocs = (docs: any[], fallbackHotInfo: HotInfoItem[] = []): HotInfoItem[] => {
     const data = docs
       .map(docSnap => {
         const item = docSnap.data() as HotInfoItem;
         let img = item.imageUrl ? getDirectDriveUrl(item.imageUrl).trim() : '';
 
         const isUserUploaded = Boolean(
-          (item as any).isUserUploadedImage === true || 
+          (item as any).isUserUploadedImage === true ||
           (img && img.startsWith('data:image/'))
         );
 
         if (!isUserUploaded) {
           img = '';
           if (item.imageUrl && isAdminLoggedIn) {
-            updateDoc(docSnap.ref, { imageUrl: '', isUserUploadedImage: false }).catch(() => {});
+            import('firebase/firestore')
+              .then(({ updateDoc }) => updateDoc(docSnap.ref, { imageUrl: '', isUserUploadedImage: false }))
+              .catch(() => {});
           }
         }
 
@@ -219,11 +270,12 @@ export function useData() {
         return true;
       });
 
-    const mergedList = deduplicateNewsItems([...data, ...HOT_INFO_ITEMS])
+    const baseHotInfo = fallbackHotInfo.length > 0 ? fallbackHotInfo : (stateRef.current.hotInfoItems || []);
+    const mergedList = deduplicateNewsItems([...data, ...baseHotInfo])
       .sort((a: any, b: any) => parseNewsTimestamp(b.date, b.createdAt) - parseNewsTimestamp(a.date, a.createdAt));
-    const fallbackSorted = deduplicateNewsItems(HOT_INFO_ITEMS)
+    const fallbackSorted = deduplicateNewsItems(baseHotInfo)
       .sort((a: any, b: any) => parseNewsTimestamp(b.date, b.createdAt) - parseNewsTimestamp(a.date, a.createdAt));
-    return mergedList.length > 0 ? mergedList : fallbackSorted;
+    return (mergedList.length > 0 ? mergedList : fallbackSorted) as HotInfoItem[];
   };
 
   const processSettingsDoc = (docSnap: any): AppSettings | null => {
@@ -264,7 +316,12 @@ export function useData() {
   const fetchFromFirestoreOnce = useCallback(async (loadedFallback?: any) => {
     setIsSyncing(true);
     try {
-      const fallback = loadedFallback || await loadFallbackContent();
+      const [fallback, hotInfoModule, [{ collection, doc, getDocs, getDoc }, { db }]] = await Promise.all([
+        loadedFallback ? Promise.resolve(loadedFallback) : loadFallbackContent(),
+        loadFallbackHotInfo(),
+        loadFirestore(),
+      ]);
+      const fallbackHotInfo = hotInfoModule.HOT_INFO_ITEMS || [];
       const [
         destSnap,
         cultSnap,
@@ -291,7 +348,7 @@ export function useData() {
       const updatedSouv = souvSnap && !souvSnap.empty ? processSouvenirDocs(souvSnap.docs, fallback.SOUVENIR_ITEMS) : (fallback.SOUVENIR_ITEMS || []);
       const updatedEv = evSnap && !evSnap.empty ? processEventDocs(evSnap.docs, fallback.EVENTS_SCHEDULE) : (fallback.EVENTS_SCHEDULE || []);
       const updatedDl = dlSnap && !dlSnap.empty ? processDownloadDocs(dlSnap.docs) : [];
-      const updatedHot = hotSnap && !hotSnap.empty ? processHotInfoDocs(hotSnap.docs) : deduplicateNewsItems(HOT_INFO_ITEMS);
+      const updatedHot = hotSnap && !hotSnap.empty ? processHotInfoDocs(hotSnap.docs, fallbackHotInfo) : deduplicateNewsItems(fallbackHotInfo);
       const updatedSett = settSnap ? processSettingsDoc(settSnap) : null;
 
       setDestinations(updatedDest);
@@ -349,19 +406,25 @@ export function useData() {
       // If no cache at all, populate lightweight items immediately so UI paints with 0 delay
       if (!cached && !isCancelled) {
         setDownloadItems(DOWNLOAD_ITEMS);
-        setHotInfoItems(HOT_INFO_ITEMS);
 
-        // Defer heavy catalog loading (50 destinations, 30 cultures, etc.) until after initial page paint or idle!
+        // Defer heavy catalog & news loading (50 destinations, 30 cultures, hotinfo, etc.) until after initial page paint or idle!
         const loadDeferredCatalog = () => {
-          loadFallbackContent().then(fallbackModule => {
-            if (!isCancelled && fallbackModule) {
-              setDestinations(fallbackModule.DESTINATIONS);
-              setCultureItems(fallbackModule.CULTURE_ITEMS);
-              setCulinaryItems(fallbackModule.CULINARY_ITEMS);
-              setSouvenirItems(fallbackModule.SOUVENIR_ITEMS);
-              setEventItems(fallbackModule.EVENTS_SCHEDULE);
-            }
-          }).catch(err => console.warn('[useData] Local fallback load warning:', err));
+          Promise.all([loadFallbackContent(), loadFallbackHotInfo()])
+            .then(([fallbackModule, hotInfoModule]) => {
+              if (!isCancelled) {
+                if (fallbackModule) {
+                  setDestinations(fallbackModule.DESTINATIONS);
+                  setCultureItems(fallbackModule.CULTURE_ITEMS);
+                  setCulinaryItems(fallbackModule.CULINARY_ITEMS);
+                  setSouvenirItems(fallbackModule.SOUVENIR_ITEMS);
+                  setEventItems(fallbackModule.EVENTS_SCHEDULE);
+                }
+                if (hotInfoModule?.HOT_INFO_ITEMS) {
+                  setHotInfoItems(hotInfoModule.HOT_INFO_ITEMS);
+                }
+              }
+            })
+            .catch(err => console.warn('[useData] Local fallback load warning:', err));
         };
 
         if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
@@ -372,20 +435,35 @@ export function useData() {
       }
 
       // 2. Smart Lightweight Version Check (Only 1 Firestore read: settings/hero)
-      try {
-        const heroDoc = await getDoc(doc(db, 'settings', 'hero')).catch(() => null);
-        const remoteVersion = heroDoc && heroDoc.exists() ? (heroDoc.data()?.catalogVersion || 0) : 0;
-        const localVersion = cached?.appSettings?.catalogVersion || 0;
+      // Deferred after idle so vendor-firebase stays completely off the initial critical path
+      const runRemoteCheck = async () => {
+        if (isCancelled) return;
+        try {
+          const [{ doc, getDoc }, { db }] = await loadFirestore();
+          if (isCancelled) return;
+          const heroDoc = await getDoc(doc(db, 'settings', 'hero')).catch(() => null);
+          const remoteVersion = heroDoc && heroDoc.exists() ? (heroDoc.data()?.catalogVersion || 0) : 0;
+          const localVersion = cached?.appSettings?.catalogVersion || 0;
 
-        // If remote version is newer, or if we have no cached data, or if admin is logged in:
-        if (!cached || remoteVersion > localVersion || isAdminLoggedIn) {
-          await fetchFromFirestoreOnce();
+          // If remote version is newer, or if we have no cached data, or if admin is logged in:
+          if (!cached || remoteVersion > localVersion || isAdminLoggedIn) {
+            await fetchFromFirestoreOnce();
+          }
+        } catch (checkErr) {
+          console.warn('[useData] Catalog sync check warning:', checkErr);
+          if (!cached) {
+            await fetchFromFirestoreOnce().catch(() => {});
+          }
         }
-      } catch (checkErr) {
-        console.warn('[useData] Catalog sync check warning:', checkErr);
-        if (!cached) {
-          await fetchFromFirestoreOnce().catch(() => {});
-        }
+      };
+
+      const isAdminRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+      if (isAdminRoute || isAdminLoggedIn) {
+        runRemoteCheck();
+      } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(() => { runRemoteCheck(); }, { timeout: 3000 });
+      } else {
+        setTimeout(() => { runRemoteCheck(); }, 1800);
       }
     }
 
@@ -404,8 +482,9 @@ export function useData() {
     let isMounted = true;
     const unsubList: (() => void)[] = [];
 
-    loadFallbackContent().then(fallback => {
+    Promise.all([loadFallbackContent(), loadFallbackHotInfo(), loadFirestore()]).then(([fallback, hotInfoModule, [{ collection, doc, onSnapshot }, { db }]]) => {
       if (!isMounted) return;
+      const fallbackHotInfo = hotInfoModule.HOT_INFO_ITEMS || [];
 
       // 1. Destinations
       const unsubDest = onSnapshot(collection(db, 'destinations'), (snapshot) => {
@@ -451,54 +530,53 @@ export function useData() {
         persistCurrentToCache({ eventItems: items });
       }, (err) => console.warn('Admin Firestore events error:', err));
       unsubList.push(unsubEv);
+
+      // 6. Downloads
+      const unsubDl = onSnapshot(collection(db, 'downloads'), (snapshot) => {
+        if (!isMounted) return;
+        const items = !snapshot.empty ? processDownloadDocs(snapshot.docs) : [];
+        setDownloadItems(items);
+        persistCurrentToCache({ downloadItems: items });
+      }, (err) => console.warn('Admin Firestore downloads error:', err));
+      unsubList.push(unsubDl);
+
+      // 7. Hot Info
+      const unsubHot = onSnapshot(collection(db, 'hotinfo'), (snapshot) => {
+        if (!isMounted) return;
+        const items = !snapshot.empty ? processHotInfoDocs(snapshot.docs, fallbackHotInfo) : deduplicateNewsItems(fallbackHotInfo);
+        setHotInfoItems(items);
+        persistCurrentToCache({ hotInfoItems: items });
+      }, (err) => console.warn('Admin Firestore hotinfo error:', err));
+      unsubList.push(unsubHot);
+
+      // 8. Settings
+      const unsubSett = onSnapshot(doc(db, 'settings', 'hero'), (docSnap) => {
+        if (!isMounted) return;
+        const sett = processSettingsDoc(docSnap);
+        if (sett) {
+          setAppSettings(sett);
+          persistCurrentToCache({ appSettings: sett });
+        }
+      }, (err) => console.warn('Admin Firestore settings error:', err));
+      unsubList.push(unsubSett);
+
+      // 9. Pending AI Events (Discovery queue)
+      const unsubPending = onSnapshot(collection(db, 'pending_events'), (snapshot) => {
+        if (!isMounted) return;
+        if (snapshot.empty) {
+          setPendingEvents([]);
+          return;
+        }
+        const data = snapshot.docs
+          .map(docSnap => {
+            const item = docSnap.data() as PendingEventItem;
+            return { id: docSnap.id, ...item, imageUrl: item.imageUrl ? getDirectDriveUrl(item.imageUrl) : '' };
+          })
+          .filter(item => item.title && item.status !== 'rejected');
+        setPendingEvents(data);
+      }, (err) => console.warn('Admin Firestore pending_events error:', err));
+      unsubList.push(unsubPending);
     });
-
-    // 6. Downloads
-    const unsubDl = onSnapshot(collection(db, 'downloads'), (snapshot) => {
-      if (!isMounted) return;
-      const items = !snapshot.empty ? processDownloadDocs(snapshot.docs) : [];
-      setDownloadItems(items);
-      persistCurrentToCache({ downloadItems: items });
-    }, (err) => console.warn('Admin Firestore downloads error:', err));
-
-    unsubList.push(unsubDl);
-
-    // 7. Hot Info
-    const unsubHot = onSnapshot(collection(db, 'hotinfo'), (snapshot) => {
-      if (!isMounted) return;
-      const items = !snapshot.empty ? processHotInfoDocs(snapshot.docs) : deduplicateNewsItems(HOT_INFO_ITEMS);
-      setHotInfoItems(items);
-      persistCurrentToCache({ hotInfoItems: items });
-    }, (err) => console.warn('Admin Firestore hotinfo error:', err));
-    unsubList.push(unsubHot);
-
-    // 8. Settings
-    const unsubSett = onSnapshot(doc(db, 'settings', 'hero'), (docSnap) => {
-      if (!isMounted) return;
-      const sett = processSettingsDoc(docSnap);
-      if (sett) {
-        setAppSettings(sett);
-        persistCurrentToCache({ appSettings: sett });
-      }
-    }, (err) => console.warn('Admin Firestore settings error:', err));
-    unsubList.push(unsubSett);
-
-    // 9. Pending AI Events (Discovery queue)
-    const unsubPending = onSnapshot(collection(db, 'pending_events'), (snapshot) => {
-      if (!isMounted) return;
-      if (snapshot.empty) {
-        setPendingEvents([]);
-        return;
-      }
-      const data = snapshot.docs
-        .map(docSnap => {
-          const item = docSnap.data() as PendingEventItem;
-          return { id: docSnap.id, ...item, imageUrl: item.imageUrl ? getDirectDriveUrl(item.imageUrl) : '' };
-        })
-        .filter(item => item.title && item.status !== 'rejected');
-      setPendingEvents(data);
-    }, (err) => console.warn('Admin Firestore pending_events error:', err));
-    unsubList.push(unsubPending);
 
     return () => {
       isMounted = false;
@@ -512,6 +590,7 @@ export function useData() {
 
   const saveItem = async (colName: string, item: any) => {
     try {
+      const [{ doc, setDoc }, { db }] = await loadFirestore();
       // Save item directly to Cloud Firestore with merge support
       await setDoc(doc(db, colName, item.id), item, { merge: true });
 
@@ -621,6 +700,7 @@ export function useData() {
         firestorePayload.baseVideo = formatted.baseVideo;
       }
 
+      const [{ doc, setDoc }, { db }] = await loadFirestore();
       await setDoc(doc(db, 'settings', 'hero'), firestorePayload, { merge: true });
     } catch (e) {
       console.warn("Cloud settings sync notice (saved locally): ", e);
@@ -630,6 +710,7 @@ export function useData() {
 
   const deleteItem = async (colName: string, id: string) => {
     try {
+      const [{ doc, deleteDoc, setDoc }, { db }] = await loadFirestore();
       await deleteDoc(doc(db, colName, id));
 
       if (colName === 'destinations') {
@@ -698,7 +779,12 @@ export function useData() {
   const seedData = async () => {
     setIsSyncing(true);
     try {
-      const fallback = await loadFallbackContent();
+      const [fallback, hotInfoModule, [{ doc, writeBatch }, { db }]] = await Promise.all([
+        loadFallbackContent(),
+        loadFallbackHotInfo(),
+        loadFirestore(),
+      ]);
+      const HOT_INFO_ITEMS = hotInfoModule.HOT_INFO_ITEMS || [];
       const batch = writeBatch(db);
       fallback.DESTINATIONS.forEach(item => batch.set(doc(db, 'destinations', item.id), {
         ...item,
@@ -838,6 +924,7 @@ export function useData() {
 
     if (isAdminLoggedIn) {
       try {
+        const [{ doc, writeBatch }, { db }] = await loadFirestore();
         const batch = writeBatch(db);
         // Simpan berita permanen ke Firestore tanpa menghapus arsip berita historis
         cleanItems.forEach(item => {
@@ -854,6 +941,7 @@ export function useData() {
 
   const approvePendingEvent = async (item: PendingEventItem) => {
     try {
+      const [{ doc, setDoc, deleteDoc }, { db }] = await loadFirestore();
       const { status, discoveredAt, sourceName, changeType, originalSchedule, ...eventData } = item;
       await setDoc(doc(db, 'events', item.id), eventData, { merge: true });
       await deleteDoc(doc(db, 'pending_events', item.id));
@@ -870,6 +958,7 @@ export function useData() {
 
   const rejectPendingEvent = async (id: string) => {
     try {
+      const [{ doc, deleteDoc }, { db }] = await loadFirestore();
       await deleteDoc(doc(db, 'pending_events', id));
       setPendingEvents(prev => prev.filter(p => p.id !== id));
     } catch (e) {
@@ -880,6 +969,7 @@ export function useData() {
 
   const savePendingEvent = async (item: PendingEventItem) => {
     try {
+      const [{ doc, setDoc }, { db }] = await loadFirestore();
       await setDoc(doc(db, 'pending_events', item.id), item, { merge: true });
       setPendingEvents(prev => {
         const exists = prev.some(p => p.id === item.id);
@@ -897,7 +987,9 @@ export function useData() {
     culinaryItems: culinaryItems.length > 0 ? getCulinaryWithEn(culinaryItems) : [],
     souvenirItems: souvenirItems.length > 0 ? souvenirItems : [],
     eventItems: eventItems.length > 0 ? getEventsWithEn(eventItems) : [],
+    pendingEvents: pendingEvents,
     downloadItems: downloadItems,
+    hotInfoItems: hotInfoItems,
 
     appSettings,
     isSyncing,

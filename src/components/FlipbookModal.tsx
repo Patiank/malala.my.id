@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, BookOpen, Calendar, Maximize2, Minimize2, ExternalLink, Download, Globe, Sparkles, Loader2 } from 'lucide-react';
-import { OFFICIAL_PDF_URLS } from '../data/staticConfig';
+import { OFFICIAL_PDF_URLS } from '../data/mediaConfig';
 
 interface FlipbookModalProps {
   isOpen: boolean;

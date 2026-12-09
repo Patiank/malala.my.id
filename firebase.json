@@ -4,7 +4,9 @@
     "trailingSlash": false,
     "ignore": [
       "firebase.json",
-      "**/.*",
+      ".git/**",
+      ".firebase/**",
+      "**/.DS_Store",
       "**/node_modules/**",
       "server.cjs",
       "server.cjs.map",
@@ -176,7 +178,7 @@
         ]
       },
       {
-        "source": "/@(.well-known/ai-catalog.json|ai-catalog.json)",
+        "source": "/@(.well-known/ai-catalog.json|.well-known/ard.json|ai-catalog.json)",
         "headers": [
           {
             "key": "Content-Type",
