@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/airasia-move-dan-gipi-soroti-tiga-tantangan-pariwisata-indonesia-pada-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T09:03:00Z</news:publication_date>
+      <news:title>AirAsia MOVE dan GIPI Soroti Tiga Tantangan Pariwisata Indonesia pada 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/destinasi-wisata-di-manggarai-barat-pakai-sistem-buka-tutup-selama-libur-nataru</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T08:55:00Z</news:publication_date>
+      <news:title>Destinasi Wisata di Manggarai Barat Pakai Sistem Buka-Tutup Selama Libur Nataru</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kemenpar-komitmen-perbaiki-standar-layanan-masyarakat</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T08:51:43Z</news:publication_date>
+      <news:title>Kemenpar komitmen perbaiki standar layanan masyarakat</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kto-jakarta-apresiasi-mitra-industri-pariwisata-melalui-korea-tourism-award-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T08:39:33Z</news:publication_date>
+      <news:title>KTO Jakarta Apresiasi Mitra Industri Pariwisata Melalui Korea Tourism Award 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/64-perantau-minang-dari-wamena-tiba-di-bim-pemprov-siapkan-pendampingan</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T08:00:00Z</news:publication_date>
+      <news:title>64 Perantau Minang dari Wamena Tiba di BIM, Pemprov Siapkan Pendampingan</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/banjir-rendam-lembah-harau-sumbar-hingga-satu-meter</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T07:28:04Z</news:publication_date>
+      <news:title>Banjir Rendam Lembah Harau Sumbar hingga Satu Meter</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kawasan-wisata-lembah-harau-kebanjiran-ketinggian-air-lebih-1-meter</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T07:20:35Z</news:publication_date>
+      <news:title>Kawasan Wisata Lembah Harau Kebanjiran, Ketinggian Air Lebih 1 Meter</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/peringati-hjk-ke-242-bukittinggi-usung-semangat-kota-perjuangan-yang-tangguh-dan-inspiratif</loc>
     <news:news>
       <news:publication>
