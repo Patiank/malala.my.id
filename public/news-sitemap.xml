@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/kemenpar-dorong-regenerasi-penggerak-pariwisata-daerah</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T19:54:48Z</news:publication_date>
+      <news:title>Kemenpar Dorong Regenerasi Penggerak Pariwisata Daerah</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kemenpar-dorong-regenerasi-pejuang-pariwisata-berkelanjutan</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T19:06:59Z</news:publication_date>
+      <news:title>Kemenpar Dorong Regenerasi Pejuang Pariwisata Berkelanjutan</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kemenpar-raih-opini-kualitas-tertinggi-ombudsman-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T17:33:34Z</news:publication_date>
+      <news:title>Kemenpar Raih Opini Kualitas Tertinggi Ombudsman 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/baru-97-dari-1500-rumah-huntap-penyintas-bencana-di-agam-dikejar-rampung-sebelum-lebaran-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T14:18:02Z</news:publication_date>
+      <news:title>Baru 97 dari 1.500 Rumah: Huntap Penyintas Bencana di Agam Dikejar Rampung Sebelum Lebaran 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/diguyur-hujan-lebat-seharian-lembah-harau-sumbar-terendam-banjir-lebih-dari-1-meter</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T13:55:00Z</news:publication_date>
+      <news:title>Diguyur Hujan Lebat Seharian, Lembah Harau Sumbar Terendam Banjir Lebih dari 1 Meter</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/setahun-bencana-sumatera-gubernur-sumbar-dorong-percepatan-pemulihan-dan-kesiapsiagaan</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T13:40:10Z</news:publication_date>
+      <news:title>Setahun Bencana Sumatera, Gubernur Sumbar Dorong Percepatan Pemulihan dan Kesiapsiagaan</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/wisata-ke-pantai-carocok-painan-pengunjung-diminta-pastikan-dapat-karcis-parkir-resmi-sumbardailycom</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T13:05:00Z</news:publication_date>
+      <news:title>Wisata ke Pantai Carocok Painan, Pengunjung Diminta Pastikan Dapat Karcis Parkir Resmi - Sumbardaily.com</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/airasia-move-dan-gipi-soroti-tiga-tantangan-pariwisata-indonesia-pada-2027</loc>
     <news:news>
       <news:publication>
