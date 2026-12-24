@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/bali-tidak-ditinggalkan-wisatawan-707-juta-wisman-sudah-datang-puncaknya-baru-dimulai</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T21:47:18Z</news:publication_date>
+      <news:title>Bali Tidak Ditinggalkan Wisatawan, 7,07 Juta Wisman Sudah Datang &quot;Puncaknya Baru Dimulai&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/jaga-pasokan-nataru-di-jalur-rawan-sitinjau-lauik-dan-lembah-anai-pertamina-terapkan-skema-rae</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T21:12:33Z</news:publication_date>
+      <news:title>Jaga Pasokan Nataru di Jalur Rawan Sitinjau Lauik dan Lembah Anai, Pertamina Terapkan Skema RAE</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/akses-wisata-mandeh-sumbar-lumpuh-total</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T20:56:29Z</news:publication_date>
+      <news:title>Akses Wisata Mandeh Sumbar Lumpuh Total</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/foto-akses-darat-kawasan-wisata-mandeh-sumbar-putus-diterjang-longsor</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T19:00:23Z</news:publication_date>
+      <news:title>FOTO: Akses Darat Kawasan Wisata Mandeh Sumbar Putus Diterjang Longsor</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/dosen-kehutanan-um-sumbar-petakan-potensi-ekowisata-pemandian-ulu-aia-padang</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T18:00:00Z</news:publication_date>
+      <news:title>Dosen Kehutanan UM Sumbar Petakan Potensi Ekowisata Pemandian Ulu Aia Padang</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/komisi-vii-dpr-ri-tinjau-strategi-pengembangan-pariwisata-itdc</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T16:36:00Z</news:publication_date>
+      <news:title>Komisi VII DPR RI Tinjau Strategi Pengembangan Pariwisata ITDC</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/hendry-munief-dorong-pemerataan-pariwisata-nasional-riau-dinilai-punya-potensi-besar</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T15:20:55Z</news:publication_date>
+      <news:title>Hendry Munief Dorong Pemerataan Pariwisata Nasional, Riau Dinilai Punya Potensi Besar</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/taman-nasional-komodo-antara-keajaiban-alam-dan-ambisi-pariwisata-dunia-halaman-1</loc>
     <news:news>
       <news:publication>
@@ -76,50 +153,6 @@
       </news:publication>
       <news:publication_date>2026-12-23T15:28:00Z</news:publication_date>
       <news:title>Bahlil Instruksikan Perkuat Konsolidasi dan Bidik Penambahan Kursi DPR</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/fakultas-pariwisata-um-sumbar-dapat-bantuan-rp100-juta-dari-anggota-dprd-bukittinggi</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T01:29:44Z</news:publication_date>
-      <news:title>Fakultas Pariwisata UM Sumbar Dapat Bantuan Rp100 Juta dari Anggota DPRD Bukittinggi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/menpora-dorong-majiang-jadi-pilar-industri-dan-pariwisata-olahraga</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T01:06:34Z</news:publication_date>
-      <news:title>Menpora dorong majiang jadi pilar industri dan pariwisata olahraga</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/bmkg-waspada-cuaca-ekstrem-periode-libur-nataru-terus-pantau-kondisi-cuaca-bmkg</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T00:00:05Z</news:publication_date>
-      <news:title>BMKG: Waspada Cuaca Ekstrem Periode Libur Nataru, Terus Pantau Kondisi Cuaca! - BMKG</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/wamenpar-minta-pemda-perketat-pengawasan-destinasi-wisata-pungli-jadi-sorotan-saat-nataru</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T23:59:00Z</news:publication_date>
-      <news:title>Wamenpar Minta Pemda Perketat Pengawasan Destinasi Wisata, Pungli Jadi Sorotan Saat Nataru</news:title>
     </news:news>
   </url>
 </urlset>
