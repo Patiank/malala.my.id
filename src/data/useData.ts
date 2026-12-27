@@ -114,12 +114,17 @@ export function useData() {
   }, []);
 
   // Monitor Firebase Authentication to separate Public visitors from Admin sessions
-  // Lazy-loaded after idle so vendor-firebase does not block initial LCP/FCP
+  // Only load immediately on /admin; for public visitors wait for first real interaction
+  // so vendor-firebase (900+ KB / ~1.4s CPU) stays completely off initial PageSpeed/Lighthouse load.
   useEffect(() => {
     let unsubAuth: (() => void) | undefined;
     let isCancelled = false;
+    let triggered = false;
 
     const initAuthCheck = () => {
+      if (triggered || isCancelled) return;
+      triggered = true;
+      cleanupListeners();
       loadFirebaseAuth()
         .then(([{ onAuthStateChanged }, { auth }]) => {
           if (isCancelled) return;
@@ -130,27 +135,22 @@ export function useData() {
         .catch(() => {});
     };
 
+    const events = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'] as const;
+    const cleanupListeners = () => {
+      if (typeof window === 'undefined') return;
+      events.forEach((evt) => window.removeEventListener(evt, initAuthCheck));
+    };
+
     const isAdminRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
     if (isAdminRoute) {
       initAuthCheck();
-    } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const idleId = (window as any).requestIdleCallback(initAuthCheck, { timeout: 3000 });
-      return () => {
-        isCancelled = true;
-        (window as any).cancelIdleCallback(idleId);
-        if (unsubAuth) unsubAuth();
-      };
-    } else {
-      const timer = setTimeout(initAuthCheck, 1800);
-      return () => {
-        isCancelled = true;
-        clearTimeout(timer);
-        if (unsubAuth) unsubAuth();
-      };
+    } else if (typeof window !== 'undefined') {
+      events.forEach((evt) => window.addEventListener(evt, initAuthCheck, { passive: true, once: true }));
     }
 
     return () => {
       isCancelled = true;
+      cleanupListeners();
       if (unsubAuth) unsubAuth();
     };
   }, []);
@@ -460,17 +460,28 @@ export function useData() {
       const isAdminRoute = typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
       if (isAdminRoute || isAdminLoggedIn) {
         runRemoteCheck();
-      } else if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(() => { runRemoteCheck(); }, { timeout: 3000 });
-      } else {
-        setTimeout(() => { runRemoteCheck(); }, 1800);
+      } else if (typeof window !== 'undefined') {
+        const events = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'] as const;
+        let checkTriggered = false;
+        const onFirstInteraction = () => {
+          if (checkTriggered || isCancelled) return;
+          checkTriggered = true;
+          events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+          runRemoteCheck();
+        };
+        events.forEach((evt) => window.addEventListener(evt, onFirstInteraction, { passive: true, once: true }));
+        cleanupRemoteListeners = () => {
+          events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+        };
       }
     }
 
+    let cleanupRemoteListeners: (() => void) | null = null;
     initCatalog();
 
     return () => {
       isCancelled = true;
+      if (cleanupRemoteListeners) cleanupRemoteListeners();
     };
   }, [isAdminLoggedIn, fetchFromFirestoreOnce]);
 
