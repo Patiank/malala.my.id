@@ -240,8 +240,10 @@ body {
   }
 
   @keyframes chatBubbleAttentionLoop {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-7px) rotate(-3deg) scale(1.03); }
+    50% { transform: translateY(-2px) rotate(0deg) scale(1.01); }
+    75% { transform: translateY(-8px) rotate(3deg) scale(1.03); }
   }
 
   .hover-elastic-bounce { transform-origin: center bottom; will-change: transform; }
@@ -256,7 +258,7 @@ body {
   .animate-panel-attention-loop { animation: panelAttentionLoop 4s ease-in-out infinite; transform-origin: center center; }
   .animate-panel-attention-loop:hover { animation-play-state: paused !important; }
 
-  .animate-chat-bubble-loop { animation: chatBubbleAttentionLoop 4s ease-in-out infinite; transform-origin: center bottom; }
+  .animate-chat-bubble-loop { animation: chatBubbleAttentionLoop 3.4s ease-in-out infinite; transform-origin: center bottom; }
   .animate-chat-bubble-loop:hover { animation-play-state: paused !important; }
 }
 
@@ -313,16 +315,16 @@ body {
 /* PC Homepage Event Spotlight positioning (Fluid sizing replacing physical unit) */
 @media (min-width: 1024px) {
   .hero-spotlight-pc {
-    transform: translateY(clamp(-4.5rem, -5.5vh, -3rem)) !important;
+    transform: translateY(clamp(-7.5rem, -9.5vh, -5.5rem)) !important;
   }
   .hero-spotlight-pc-dual {
-    transform: translateY(calc(clamp(-4.5rem, -5.5vh, -3rem) - 0.75rem)) !important;
+    transform: translateY(calc(clamp(-7.5rem, -9.5vh, -5.5rem) - 0.75rem)) !important;
   }
 }
 
 @media (min-width: 1280px) {
   .hero-spotlight-pc-dual {
-    transform: translateY(calc(clamp(-4.5rem, -5.5vh, -3rem) - 1rem)) !important;
+    transform: translateY(calc(clamp(-7.5rem, -9.5vh, -5.5rem) - 1rem)) !important;
   }
 }
 

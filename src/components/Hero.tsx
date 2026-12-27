@@ -1511,13 +1511,13 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Desktop Tanya Uni Mala Floating Bubble (Only on lg+ screens) */}
-        <div className="hidden lg:block absolute bottom-16 right-20 z-50 animate-fade-in">
+        <div className="hidden lg:block absolute bottom-10 right-14 z-50 animate-fade-in">
           <button
             onClick={() => onOpenDrawer('chat')}
             aria-label="Tanya Uni Mala Guide"
             className="group relative flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer focus:outline-none animate-chat-bubble-loop hover-elastic-bounce"
           >
-            <div className="relative w-32 h-32 drop-shadow-2xl">
+            <div className="relative w-28 h-28 xl:w-32 xl:h-32 drop-shadow-2xl">
               <img
                 src="/chat-bubble-transparent.png"
                 alt="Tanya Uni Mala"
