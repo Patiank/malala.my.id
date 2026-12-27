@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/libur-akhir-tahun-di-pantai-pasir-jambak-polisi-ingatkan-bahaya-bermain-air</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T23:00:00Z</news:publication_date>
+      <news:title>Libur Akhir Tahun di Pantai Pasir Jambak, Polisi Ingatkan Bahaya Bermain Air</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/jasa-raharja-memastikan-layanan-santunan-korban-laka-lantas-optimal</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T22:47:14Z</news:publication_date>
+      <news:title>Jasa Raharja memastikan layanan santunan korban laka lantas optimal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/longsor-terjang-kawasan-wisata-mandeh-brimob-evakuasi-kendaraan-warga</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T22:30:00Z</news:publication_date>
+      <news:title>Longsor Terjang Kawasan Wisata Mandeh, Brimob Evakuasi Kendaraan Warga</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/pengamanan-pantai-dan-pelabuhan-padang-diperketat-saat-nataru</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T17:17:20Z</news:publication_date>
+      <news:title>Pengamanan Pantai dan Pelabuhan Padang Diperketat Saat Nataru</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/pengamanan-pantai-pasir-jambak-diperketat-selama-libur-akhir-tahun</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T17:14:16Z</news:publication_date>
+      <news:title>Pengamanan Pantai Pasir Jambak Diperketat Selama Libur Akhir Tahun</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/bts-guncang-jakarta-perputaran-uang-diperkirakan-capai-rp28-triliun</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T17:05:00Z</news:publication_date>
+      <news:title>BTS Guncang Jakarta, Perputaran Uang Diperkirakan Capai Rp2,8 Triliun</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/demi-konser-bts-army-menabung-setahun-hingga-menyeberangi-laut-14-laporan-polisi-penipuan-tiket</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T16:43:30Z</news:publication_date>
+      <news:title>Demi Konser BTS, ARMY Menabung Setahun hingga Menyeberangi Laut, 14 Laporan Polisi Penipuan Tiket</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/enam-bulan-berjalan-glorious-golo-mori-buka-peluang-warga-terlibat-dalam-industri-pariwisata</loc>
     <news:news>
       <news:publication>
@@ -87,72 +164,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T23:40:45Z</news:publication_date>
       <news:title>Peta Turis Tahun Baru &amp; Perluasan Destinasi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/pemkab-solok-perkuat-koordinasi-untuk-pengamanan-di-kawasan-wisata</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T22:40:00Z</news:publication_date>
-      <news:title>Pemkab Solok Perkuat Koordinasi untuk Pengamanan di Kawasan Wisata</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/gubernur-sumbar-cek-posko-nataru-dan-keselamatan-wisatawan</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T19:05:47Z</news:publication_date>
-      <news:title>Gubernur Sumbar Cek Posko Nataru dan Keselamatan Wisatawan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/wisata-mandeh-masih-terganggu-wisatawan-diminta-waspada</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T18:53:17Z</news:publication_date>
-      <news:title>Wisata Mandeh Masih Terganggu, Wisatawan Diminta Waspada</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/gubernur-sumbar-tangani-longsor-di-wisata-mandeh</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T16:39:38Z</news:publication_date>
-      <news:title>Gubernur Sumbar Tangani Longsor di Wisata Mandeh</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/lima-tren-wisata-2027-dari-konser-musik-hingga-petualangan-alam</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T15:43:00Z</news:publication_date>
-      <news:title>Lima Tren Wisata 2027, dari Konser Musik hingga Petualangan Alam</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/belanja-wisman-dari-konser-bts-diproyeksikan-capai-rp15831-miliar</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T15:13:41Z</news:publication_date>
-      <news:title>Belanja Wisman dari Konser BTS Diproyeksikan Capai Rp158,31 Miliar</news:title>
     </news:news>
   </url>
 </urlset>
