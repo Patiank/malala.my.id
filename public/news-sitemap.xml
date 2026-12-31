@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/garuda-indonesia-siapkan-6-pesawat-baru-target-armada-laik-terbang-139-unit</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T00:08:00Z</news:publication_date>
+      <news:title>Garuda Indonesia Siapkan 6 Pesawat Baru, Target Armada Laik Terbang 139 Unit</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/dukung-pariaman-blue-green-city-aparatur-pemko-gelar-gotong-royong-bersihkan-pantai-dan-kawasan-wisata</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T23:40:00Z</news:publication_date>
+      <news:title>Dukung Pariaman Blue Green City, Aparatur Pemko Gelar Gotong Royong Bersihkan Pantai dan Kawasan Wisata</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/bmkg-siagakan-empat-daerah-sumbar-hadapi-hujan-lebat-pada-31-desember</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T23:00:00Z</news:publication_date>
+      <news:title>BMKG Siagakan Empat Daerah Sumbar Hadapi Hujan Lebat pada 31 Desember</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/banjir-dan-longsor-harau-berdampak-pada-5832-jiwa-wisata-kembali-normal</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T21:56:00Z</news:publication_date>
+      <news:title>Banjir dan Longsor Harau Berdampak pada 5.832 Jiwa, Wisata Kembali Normal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/polda-sumbar-kerahkan-personel-gabungan-tangani-longsor-di-kawasan-mandeh</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T21:00:00Z</news:publication_date>
+      <news:title>Polda Sumbar Kerahkan Personel Gabungan Tangani Longsor di Kawasan Mandeh</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/tiket-pesawat-terancam-makin-mahal-target-pariwisata-2027-bisa-terganggu</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T17:45:00Z</news:publication_date>
+      <news:title>Tiket Pesawat Terancam Makin Mahal, Target Pariwisata 2027 Bisa Terganggu?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kemenpar-proyeksi-1127-juta-perjalanan-wisatawan-saat-libur-nataru-bisniscom</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T16:59:53Z</news:publication_date>
+      <news:title>Kemenpar Proyeksi 112,7 Juta Perjalanan Wisatawan Saat Libur Nataru - Bisnis.com</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/tito-karnavian-minta-daerah-antisipasi-potensi-hujan-lebat-dorong-modifikasi-cuaca-hingga-kesiapan-logistik</loc>
     <news:news>
       <news:publication>
@@ -142,17 +219,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T01:13:00Z</news:publication_date>
       <news:title>Pelanggan WNA Kereta Api Sumbar Tumbuh 5,21 Persen</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/populer-sumbar-dinamit-pecahkan-batu-longsor-pria-tenggelam-danau-diatas-dan-posko-nataru-bim</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T23:53:39Z</news:publication_date>
-      <news:title>Populer Sumbar: Dinamit Pecahkan Batu Longsor, Pria Tenggelam Danau Diatas, dan Posko Nataru BIM</news:title>
     </news:news>
   </url>
 </urlset>
