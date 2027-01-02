@@ -2,6 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://malala.my.id/berita/wisman-perdana-2027-disambut-di-soekarno-hatta-nusabalicom</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T00:43:39Z</news:publication_date>
+      <news:title>Wisman Perdana 2027 Disambut di Soekarno-Hatta - NUSABALI.com</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/industri-pariwisata-indonesia-masuki-2027-kualitas-destinasi-jadi-kunci-dongkrak-devisa</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T00:16:00Z</news:publication_date>
+      <news:title>Industri Pariwisata Indonesia Masuki 2027, Kualitas Destinasi Jadi Kunci Dongkrak Devisa</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kemenpar-sambut-kedatangan-wisman-di-bandara-pada-awal-tahun-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T00:06:20Z</news:publication_date>
+      <news:title>Kemenpar sambut kedatangan wisman di bandara pada awal tahun 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/wali-kota-pariaman-sebut-pad-2026-meningkat-event-wisata-jadi-andalan-tahun-ini</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T16:00:00Z</news:publication_date>
+      <news:title>Wali Kota Pariaman Sebut PAD 2026 Meningkat, Event Wisata Jadi Andalan Tahun Ini</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/tabuhan-kompang-dan-pencak-silat-meriahkan-kedatangan-perdana-tahun-2027-wisman-di-batam</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:31:00Z</news:publication_date>
+      <news:title>Tabuhan Kompang dan Pencak Silat Meriahkan Kedatangan Perdana Tahun 2027 Wisman di Batam</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/kenalan-dengan-9-desa-wisata-alam-budaya-peraih-award-kemenpar-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:00:00Z</news:publication_date>
+      <news:title>Kenalan dengan 9 Desa Wisata Alam-Budaya Peraih Award Kemenpar 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://malala.my.id/berita/bbf-2026-2027-meriahkan-pergantian-tahun-di-nipah-island-resort-barelang</loc>
+    <news:news>
+      <news:publication>
+        <news:name>MALALA Pariwisata Sumbar</news:name>
+        <news:language>id</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T14:00:00Z</news:publication_date>
+      <news:title>BBF 2026-2027 Meriahkan Pergantian Tahun di Nipah Island Resort Barelang</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://malala.my.id/berita/percepat-pembukaan-akses-wisata-mandeh-batu-raksasa-di-sungai-nyalo-dipecah-dengan-metode-blasting</loc>
     <news:news>
       <news:publication>
@@ -76,83 +153,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T16:28:23Z</news:publication_date>
       <news:title>Pesona Wisata Bahari Wakatobi Menggeliat Tarik Wisatawan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/garuda-indonesia-siapkan-6-pesawat-baru-target-armada-laik-terbang-139-unit</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T00:08:00Z</news:publication_date>
-      <news:title>Garuda Indonesia Siapkan 6 Pesawat Baru, Target Armada Laik Terbang 139 Unit</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/dukung-pariaman-blue-green-city-aparatur-pemko-gelar-gotong-royong-bersihkan-pantai-dan-kawasan-wisata</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:40:00Z</news:publication_date>
-      <news:title>Dukung Pariaman Blue Green City, Aparatur Pemko Gelar Gotong Royong Bersihkan Pantai dan Kawasan Wisata</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/bmkg-siagakan-empat-daerah-sumbar-hadapi-hujan-lebat-pada-31-desember</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T23:00:00Z</news:publication_date>
-      <news:title>BMKG Siagakan Empat Daerah Sumbar Hadapi Hujan Lebat pada 31 Desember</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/banjir-dan-longsor-harau-berdampak-pada-5832-jiwa-wisata-kembali-normal</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T21:56:00Z</news:publication_date>
-      <news:title>Banjir dan Longsor Harau Berdampak pada 5.832 Jiwa, Wisata Kembali Normal</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/polda-sumbar-kerahkan-personel-gabungan-tangani-longsor-di-kawasan-mandeh</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T21:00:00Z</news:publication_date>
-      <news:title>Polda Sumbar Kerahkan Personel Gabungan Tangani Longsor di Kawasan Mandeh</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/tiket-pesawat-terancam-makin-mahal-target-pariwisata-2027-bisa-terganggu</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T17:45:00Z</news:publication_date>
-      <news:title>Tiket Pesawat Terancam Makin Mahal, Target Pariwisata 2027 Bisa Terganggu?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://malala.my.id/berita/kemenpar-proyeksi-1127-juta-perjalanan-wisatawan-saat-libur-nataru-bisniscom</loc>
-    <news:news>
-      <news:publication>
-        <news:name>MALALA Pariwisata Sumbar</news:name>
-        <news:language>id</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T16:59:53Z</news:publication_date>
-      <news:title>Kemenpar Proyeksi 112,7 Juta Perjalanan Wisatawan Saat Libur Nataru - Bisnis.com</news:title>
     </news:news>
   </url>
 </urlset>
